@@ -1,0 +1,503 @@
+/* Commande 5 : Flexbox pour les colonnes, puis adaptation smartphone. */
+
+/* 1. Polices : le chemin part du dossier css. */
+@font-face {
+  font-family: "Chopin Script";
+  src: url("../fonts/chopinscript.otf") format("opentype");
+}
+
+/* 2. Réglages de départ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fffbd6;
+  color: #3b1000;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* 3. Largeur maximale du contenu : 940px centré, bandeaux pleine largeur */
+:root {
+  --marge-cote: max(24px, calc((100% - 940px) / 2));
+}
+
+header,
+section,
+footer {
+  padding-left: var(--marge-cote);
+  padding-right: var(--marge-cote);
+}
+
+/* 4. Textes et titres */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+/* Le h1 reste dans la page (lecteurs d'écran) mais n'est pas affiché. */
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+h2 {
+  font-family: "Chopin Script", Georgia, serif;
+  font-size: 77px;
+  color: #fffbd6;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fffbd6;
+  margin: 0 0 40px;
+}
+
+h4 {
+  font-family: "Chopin Script", Georgia, serif;
+  font-size: 60px;
+  color: #800006;
+  margin: 0 0 16px;
+}
+
+h5 {
+  font-size: 28px;
+  color: #3b1000;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0;
+  color: #3b1000;
+}
+
+/* 5. Mise en page avec Flexbox */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 40px;
+  padding-bottom: 25px;
+}
+
+nav a {
+  font-size: 32px;
+  color: #3b1000;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #800006;
+}
+
+/* Le burger n'apparaît que sur smartphone ; la case cochée ouvre le menu. */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.burger {
+  display: none;
+}
+
+section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* À propos : la photo est la première dans le HTML,
+   row-reverse l'envoie à droite. */
+#a-propos {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  background-color: #800006;
+}
+
+#a-propos .texte {
+  flex: 0 1 480px;
+}
+
+#a-propos p {
+  color: #fffbd6;
+}
+
+/* Projets : titre + image d'un côté, texte de l'autre */
+.projet {
+  --largeur-visuel: 49%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 100px;
+}
+
+.projet:last-child {
+  margin-bottom: 0;
+}
+
+.projet-large {
+  --largeur-visuel: 60%;
+}
+
+.projet-inverse {
+  flex-direction: row-reverse;
+}
+
+.projet-visuel {
+  flex: none;
+  width: var(--largeur-visuel);
+}
+
+.projet p {
+  flex: 1;
+  text-align: justify;
+  text-align-last: center;
+}
+
+/* Compétences : icônes 2 par ligne à gauche, texte à droite */
+#competences {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  background-color: #800006;
+}
+
+.icones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex: none;
+  width: 300px;
+}
+
+.competences-texte {
+  flex: 0 1 560px;
+  text-align: center;
+}
+
+.competences-texte h4,
+.competences-texte p {
+  color: #fffbd6;
+}
+
+/* Contact : le texte est posé sur le bas de la bannière.
+   Ajuste bottom si le texte est trop haut ou trop bas. */
+#contact {
+  position: relative;
+  background-color: #800006;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.contact-texte {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 70px;
+  text-align: center;
+}
+
+.contact-texte h5 {
+  margin-bottom: 8px;
+}
+
+.contact-texte a {
+  font-size: 28px;
+  color: #3b1000;
+  text-decoration: none;
+}
+
+.contact-texte a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+footer h5 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* 6. Images : proportions conservées, largeurs d'après la maquette PSD */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+header img {
+  width: 138px;
+}
+
+#a-propos img {
+  flex: 0 1 380px;
+  width: 380px;
+}
+
+.projet-visuel img {
+  width: 100%;
+}
+
+.icones img {
+  width: 140px;
+}
+
+#contact img {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+/* 7. Liens */
+a {
+  color: #800006;
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* 8. Version smartphone (900px et moins) */
+@media (max-width: 900px) {
+
+  :root {
+    --marge-cote: 20px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  h2 {
+    font-size: 57px;
+    margin-bottom: 4px;
+  }
+
+  h3 {
+    font-size: 17px;
+    margin-bottom: 25px;
+  }
+
+  h4 {
+    font-size: 38px;
+    margin-bottom: 8px;
+  }
+
+  h5 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  /* En-tête : logo à gauche, burger à droite, menu en dessous */
+  header {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0;
+  }
+
+  header img {
+    width: 70px;
+    margin: 15px 0 12px 20px;
+  }
+
+  .burger {
+    display: block;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: 20px;
+    background-color: #3b1000;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .burger-icone {
+    position: absolute;
+    top: 20px;
+    left: 11px;
+    width: 22px;
+    height: 4px;
+    background-color: #fffbd6;
+    border-radius: 2px;
+  }
+
+  .burger-icone::before,
+  .burger-icone::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fffbd6;
+    border-radius: 2px;
+  }
+
+  .burger-icone::before {
+    top: -8px;
+  }
+
+  .burger-icone::after {
+    top: 8px;
+  }
+
+  /* Menu ouvert : les trois traits deviennent une croix */
+  .menu-toggle:checked + .burger .burger-icone {
+    background-color: transparent;
+  }
+
+  .menu-toggle:checked + .burger .burger-icone::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle:checked + .burger .burger-icone::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  .menu-toggle:focus-visible + .burger {
+    outline: 3px solid #800006;
+    outline-offset: 2px;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 25px 20px 20px;
+    background-color: #3b1000;
+  }
+
+  .menu-toggle:checked ~ nav {
+    display: flex;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    font-size: 29px;
+    line-height: 1.2;
+    color: #fffbd6;
+  }
+
+  /* Trait rouge après chaque lien, jusqu'au bord droit */
+  nav a::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    margin-left: 16px;
+    background-color: #800006;
+  }
+
+  #a-propos {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  #a-propos .texte {
+    flex: none;
+  }
+
+  #a-propos img {
+    flex: none;
+    width: 100%;
+  }
+
+  .projet,
+  .projet-inverse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+
+  .projet-visuel {
+    width: 100%;
+  }
+
+  .projet p {
+    flex: none;
+    text-align: center;
+    text-align-last: auto;
+  }
+
+  #competences {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .icones {
+    flex-wrap: nowrap;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .icones img {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .competences-texte {
+    flex: none;
+  }
+
+  /* Le titre Compétences n'existe pas sur la maquette smartphone. */
+  .competences-texte h4 {
+    display: none;
+  }
+
+  .contact-texte {
+    bottom: 28px;
+  }
+
+  .contact-texte a {
+    font-size: 16px;
+  }
+
+  footer {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  footer h5 {
+    font-size: 16px;
+  }
+}
